@@ -1,0 +1,70 @@
+port: 8317
+auth-dir: "~/.cli-proxy-api"
+request-retry: 3
+max-retry-credentials: 2
+max-retry-interval: 30
+
+api-keys:
+  - "change-me-proxy-key"
+
+routing:
+  strategy: "round-robin"
+  # strategy: "fill-first"
+
+quota-exceeded:
+  switch-project: true
+  switch-preview-model: true
+
+remote-management:
+  secret-key: "change-me-management-secret"
+  allow-remote: false
+  disable-control-panel: false
+
+streaming:
+  keepalive-seconds: 15
+  bootstrap-retries: 1
+
+# Optional: expose short aliases while keeping original model names.
+# oauth-model-alias:
+#   gemini-cli:
+#     - name: "gemini-2.5-pro"
+#       alias: "g2.5p"
+#       fork: true
+
+# Optional: hide models you do not want clients to use.
+# oauth-excluded-models:
+#   gemini-cli:
+#     - "*-preview"
+#     - "*flash*"
+
+# Optional: official Claude API or relay.
+# claude-api-key:
+#   - api-key: "sk-ant-..."
+#   - api-key: "sk-..."
+#     base-url: "https://relay.example.com/api"
+#     cloak:
+#       mode: "auto"
+
+# Optional: AIStudio Gemini API key.
+# gemini-api-key:
+#   - api-key: "AIzaSy..."
+#     models:
+#       - name: "gemini-2.5-flash"
+#         alias: "flash"
+
+# Optional: Codex API key.
+# codex-api-key:
+#   - api-key: "sk-..."
+
+# Optional: OpenAI-compatible relays such as OpenRouter, One API, New API.
+# openai-compatibility:
+#   - name: "openrouter"
+#     base-url: "https://openrouter.ai/api/v1"
+#     api-key-entries:
+#       - api-key: "sk-or-v1-..."
+#     models:
+#       - name: "moonshotai/kimi-k2:free"
+#         alias: "kimi-k2"
+
+# Optional: outbound network proxy.
+# proxy-url: "socks5://user:pass@127.0.0.1:1080"
